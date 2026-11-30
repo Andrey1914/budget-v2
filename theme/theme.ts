@@ -1,39 +1,22 @@
 "use client";
 
 import { createTheme } from "@mui/material";
+import {
+  Palette as CustomPalette,
+  PaletteOptions as CustomPaletteOptions,
+  TypeBackground as CustomTypeBackground,
+  TypographyVariants as CustomTypographyVariants,
+  TypographyVariantsOptions as CustomTypographyVariantsOptions,
+} from "./types";
 
 declare module "@mui/material/styles" {
-  interface Palette {
-    gradients: {
-      reviews: string;
-      primary: string;
-    };
-  }
-  interface PaletteOptions {
-    gradients?: {
-      reviews?: string;
-      primary?: string;
-    };
-  }
-  interface TypeBackground {
-    primary?: string;
-    secondary?: string;
-    tertiary?: string;
-    advantages?: string;
-    reviews?: string;
-    reviewsList?: string;
-    reviewsListItems?: string;
-    swiperSlide?: string;
-    totalSum?: string;
-  }
+  interface Palette extends CustomPalette {}
+  interface PaletteOptions extends CustomPaletteOptions {}
 
-  interface TypographyVariants {
-    fontSizes: number[];
-  }
+  interface TypeBackground extends CustomTypeBackground {}
 
-  interface TypographyVariantsOptions {
-    fontSizes?: number[];
-  }
+  interface TypographyVariants extends CustomTypographyVariants {}
+  interface TypographyVariantsOptions extends CustomTypographyVariantsOptions {}
 }
 
 const primaryFont =
@@ -63,7 +46,7 @@ export const lightTheme = createTheme({
     values: {
       xs: 0,
       sm: 600,
-      md: 980,
+      md: 900,
       lg: 1200,
       xl: 1536,
     },
@@ -102,6 +85,8 @@ export const lightTheme = createTheme({
     gradients: {
       reviews: "linear-gradient(to top, #26793b 0%, #ffffff 100%)",
       primary: "linear-gradient(180deg, #007826 0%, #004d18 100%)",
+      features:
+        "linear-gradient(to left, rgba(252, 252, 252, 1) 50%, rgba(252, 252, 252, 0) 100%)",
     },
     background: {
       default: "#fcfcfc",
@@ -179,6 +164,8 @@ export const darkTheme = createTheme({
     gradients: {
       reviews: "linear-gradient(to top, #16271b 0%, #1e1e1e 100%)",
       primary: "linear-gradient(180deg, #3abb5a 0%, #007826 100%)",
+      features:
+        "linear-gradient(to left, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%)",
     },
     background: {
       default: "#16271b",

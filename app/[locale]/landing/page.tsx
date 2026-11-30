@@ -96,6 +96,28 @@ const Landing: React.FC = () => {
           <Features />
         </Box>
 
+        {/* FAQ */}
+        {/* <Container maxWidth="md"> */}
+        <Box component="section" title="FAQ" sx={{ p: 4 }}>
+          <Typography variant="h4">FAQs</Typography>
+          <Box sx={{ pt: 4 }}>
+            <FAQ />
+          </Box>
+        </Box>
+
+        {/* Призыв к действию */}
+        {/* <Box component="section" sx={{ p: 4 }}>
+            <GetStartedButton
+              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+              onClick={handleOpenAuthModal}
+              suppressHydrationWarning
+            >
+              <span className="text-content">{t("getStarted")}</span>
+              <span className="gradient-overlay"></span>
+            </GetStartedButton>
+          </Box> */}
+        {/* </Container> */}
+
         {/* Отзывы и кейсы успеха */}
         <Box
           component="section"
@@ -119,28 +141,6 @@ const Landing: React.FC = () => {
             </Box>
           </Container>
         </Box>
-
-        {/* FAQ */}
-        <Container maxWidth="md">
-          <Box component="section" title="FAQ" sx={{ p: 4 }}>
-            <Typography variant="h4">FAQs</Typography>
-            <Box sx={{ pt: 4 }}>
-              <FAQ />
-            </Box>
-          </Box>
-
-          {/* Призыв к действию */}
-          <Box component="section" sx={{ p: 4 }}>
-            <GetStartedButton
-              colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-              onClick={handleOpenAuthModal}
-              suppressHydrationWarning
-            >
-              <span className="text-content">{t("getStarted")}</span>
-              <span className="gradient-overlay"></span>
-            </GetStartedButton>
-          </Box>
-        </Container>
       </MainContainer>
 
       <AuthTabsModal

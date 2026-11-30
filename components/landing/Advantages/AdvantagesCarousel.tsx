@@ -1,128 +1,121 @@
-import { useRef, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import type { Swiper as SwiperClass } from "swiper";
+"use client";
+
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { AdvantageItem } from "./types";
-
-import "swiper/css";
-
-import { Box, Typography, IconButton, useTheme } from "@mui/material";
+import { IconButton } from "@mui/material";
 import {
   ArrowBackIosRounded,
   ArrowForwardIosRounded,
 } from "@mui/icons-material";
 
-import { StyledImage } from "./styles";
+import {
+  CarouselSectionWrapper,
+  CarouselContentWrapper,
+  SlideContentWrapper,
+  SlideTitle,
+  SlideText,
+  PaginationWrapper,
+  PaginationText,
+  CarouselImageWrapper,
+  StyledImageElement,
+} from "./styles";
 
-export const AdvantagesCarousel = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const swiperRef = useRef<SwiperClass | null>(null);
+const FADE_DURATION = 300;
 
-  const theme = useTheme();
+export const AdvantagesCarousel: React.FC = () => {
   const t = useTranslations("landing.advantages");
-
   const items = t.raw("items") as AdvantageItem[];
 
-  return (
-    <Box
-      suppressHydrationWarning
-      sx={{
-        display: "flex",
-        position: "relative",
-        px: theme.spacing(3),
-        py: theme.spacing(6),
-      }}
-    >
-      <Box
-        sx={{
-          width: "100%",
-          maxWidth: 700,
-          margin: "0 auto",
-        }}
-      >
-        <Swiper
-          modules={[Autoplay]}
-          autoplay={{ delay: 10000, disableOnInteraction: false }}
-          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-          slidesPerView={1}
-          loop
-          onSwiper={(swiperInstance) => {
-            swiperRef.current = swiperInstance;
-          }}
-        >
-          {items.map((item, index) => (
-            <SwiperSlide key={index}>
-              <Box>
-                <Typography
-                  variant="h6"
-                  gutterBottom
-                  sx={{
-                    m: 0,
-                    fontSize: theme.typography.fontSizes[5],
-                    fontWeight: theme.typography.fontWeightRegular,
-                    textAlign: "center",
-                  }}
-                >
-                  {item.title}
-                </Typography>
-                <Typography
-                  variant="body1"
-                  sx={{
-                    py: theme.spacing(4),
-                    fontSize: theme.typography.fontSizes[4],
-                    fontWeight: theme.typography.fontWeightRegular,
-                  }}
-                >
-                  {item.text}
-                </Typography>
-              </Box>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+  const [displayIndex, setDisplayIndex] = useState(0);
+  const [fading, setFading] = useState(false);
+  const isFadingRef = useRef(false);
 
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: theme.spacing(1),
-          }}
-        >
+  const goTo = useCallback((nextIndex: number) => {
+    if (isFadingRef.current) return;
+    isFadingRef.current = true;
+    setFading(true);
+
+    setTimeout(() => {
+      setDisplayIndex(nextIndex);
+      setFading(false);
+      isFadingRef.current = false;
+    }, FADE_DURATION);
+  }, []);
+
+  const handlePrev = useCallback(() => {
+    goTo(displayIndex === 0 ? items.length - 1 : displayIndex - 1);
+  }, [displayIndex, items.length, goTo]);
+
+  const handleNext = useCallback(() => {
+    goTo(displayIndex === items.length - 1 ? 0 : displayIndex + 1);
+  }, [displayIndex, items.length, goTo]);
+
+  useEffect(() => {
+    if (!items || items.length <= 1) return;
+    const interval = setInterval(() => {
+      setDisplayIndex((prev) => {
+        const next = prev === items.length - 1 ? 0 : prev + 1;
+        isFadingRef.current = true;
+        setFading(true);
+        setTimeout(() => {
+          setDisplayIndex(next);
+          setFading(false);
+          isFadingRef.current = false;
+        }, FADE_DURATION);
+        return prev;
+      });
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [items]);
+
+  const currentItem = items[displayIndex] ?? items[0];
+
+  return (
+    <CarouselSectionWrapper suppressHydrationWarning>
+      <CarouselContentWrapper>
+        <SlideContentWrapper fading={fading}>
+          <SlideTitle variant="h3">{currentItem.title}</SlideTitle>
+          <SlideText variant="body1">{currentItem.text}</SlideText>
+        </SlideContentWrapper>
+
+        <PaginationWrapper>
           <IconButton
-            onClick={() => swiperRef.current?.slidePrev()}
+            size="small"
+            onClick={handlePrev}
+            aria-label="Previous slide"
+            sx={{ p: 0.5, color: "inherit" }}
             suppressHydrationWarning
           >
-            <ArrowBackIosRounded fontSize="large" sx={{ color: "#7d7d7d" }} />
+            <ArrowBackIosRounded
+              sx={{ fontSize: { xs: 16, sm: 18, lg: 20 } }}
+            />
           </IconButton>
-          <Typography
-            style={{
-              fontSize: theme.typography.fontSizes[4],
-              fontWeight: theme.typography.fontWeightRegular,
-              color: "#7d7d7d",
-            }}
-          >
-            {activeIndex + 1} / {items.length}
-          </Typography>
+
+          <PaginationText>
+            {displayIndex + 1}/{items.length}
+          </PaginationText>
+
           <IconButton
-            onClick={() => swiperRef.current?.slideNext()}
+            size="small"
+            onClick={handleNext}
+            aria-label="Next slide"
+            sx={{ p: 0.5, color: "inherit" }}
             suppressHydrationWarning
           >
             <ArrowForwardIosRounded
-              fontSize="large"
-              sx={{ color: "#7d7d7d" }}
+              sx={{ fontSize: { xs: 16, sm: 18, lg: 20 } }}
             />
           </IconButton>
-        </Box>
-      </Box>
+        </PaginationWrapper>
+      </CarouselContentWrapper>
 
-      <StyledImage
-        src="/hand-with-money.png"
-        alt="Hand with money"
-        width={398}
-        height={280}
-        style={{ height: "auto" }}
-      />
-    </Box>
+      <CarouselImageWrapper>
+        <StyledImageElement
+          src="/hand-with-money.png"
+          alt="Advantages illustration"
+        />
+      </CarouselImageWrapper>
+    </CarouselSectionWrapper>
   );
 };

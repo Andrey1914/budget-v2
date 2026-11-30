@@ -1,1 +1,1 @@
-export * from "./Header.styled";
+export { StyledHeader, HeaderContainer } from "./Header.styled";

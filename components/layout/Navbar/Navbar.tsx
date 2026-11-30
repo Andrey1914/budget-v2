@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 
 import {
   Box,
-  Container,
   Typography,
   IconButton,
   List,
@@ -62,7 +61,14 @@ export const Navbar: React.FC<SwitcherProps> = ({
 
   return (
     <>
-      <Container component="nav" maxWidth="md">
+      <Box
+        component="nav"
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+        }}
+      >
         {isMobile ? (
           <>
             <IconButton
@@ -145,7 +151,7 @@ export const Navbar: React.FC<SwitcherProps> = ({
             )}
           </Box>
         )}
-      </Container>
+      </Box>
 
       <AuthTabsModal
         open={authModalOpen}
