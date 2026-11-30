@@ -1,14 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
+import { PrimaryButton } from "@/components/UI/Buttons";
 
-import { Button } from "@mui/material";
+// import { Button } from "@mui/material";
+// import {
+//   HeroSection,
+//   HeroContainer,
+//   HeroTitle,
+//   HeroBackdrop,
+//   HeroSubTitle,
+// } from "./styles";
 import {
   HeroSection,
   HeroContainer,
   HeroTitle,
   HeroBackdrop,
   HeroSubTitle,
+  HeroTextWrapper,
 } from "./styles";
 
 import { AuthTabsModal } from "@/components/features/auth";
@@ -25,23 +34,18 @@ export const Hero: React.FC = () => {
   return (
     <>
       <HeroSection>
-        <HeroContainer>
-          <HeroBackdrop
-            sx={{
-              boxShadow: 3,
-            }}
-          >
-            <HeroTitle variant="h1">{t("title")}</HeroTitle>
-            <HeroSubTitle variant="h2">{t("subtitle")}</HeroSubTitle>
-            <Button
-              variant="contained"
-              size="large"
-              color="primary"
+        <HeroContainer maxWidth="lg">
+          <HeroBackdrop>
+            <HeroTextWrapper>
+              <HeroTitle variant="h1">{t("title")}</HeroTitle>
+              <HeroSubTitle variant="h2">{t("subtitle")}</HeroSubTitle>
+            </HeroTextWrapper>
+            <PrimaryButton
               onClick={handleOpenAuthModal}
               suppressHydrationWarning
             >
               {tCommon("getStarted")}
-            </Button>
+            </PrimaryButton>
           </HeroBackdrop>
         </HeroContainer>
       </HeroSection>

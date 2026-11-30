@@ -1,43 +1,37 @@
-import React, { useState } from "react";
-import { CircularContainer, SvgContainer } from "./styles";
-import { useTheme } from "@mui/material";
-import { CircularTextProps } from "./types";
+"use client";
 
-export const Logo: React.FC<CircularTextProps> = ({ text, radius = 80 }) => {
-  const theme = useTheme();
-  const chars = text.split("");
-  const charAngle = 360 / chars.length;
-  const [isHovered, setIsHovered] = useState(false);
+import React from "react";
+import {
+  LogoWrapper,
+  LogoIconBadge,
+  LogoTextWrapper,
+  LogoPrimaryText,
+  LogoAccentText,
+} from "./styles";
+import { LogoIcon } from "./LogoIcon";
+import { LogoProps } from "./types";
+
+export const Logo: React.FC<LogoProps> = ({
+  text = "My Finance",
+  showText = true,
+}) => {
+  const cleanText = text.replace(/-+/g, " ").trim();
+  const parts = cleanText.split(" ");
+  const firstWord = parts[0] || "My";
+  const secondWord = parts.slice(1).join(" ") || "Finance";
 
   return (
-    <CircularContainer
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      $isHovered={isHovered}
-    >
-      <SvgContainer viewBox="0 0 200 200">
-        {chars.map((char, i) => {
-          const angle = i * charAngle - 90;
-          const x = 100 + radius * Math.cos((angle * Math.PI) / 180);
-          const y = 100 + radius * Math.sin((angle * Math.PI) / 180);
+    <LogoWrapper>
+      <LogoIconBadge>
+        <LogoIcon />
+      </LogoIconBadge>
 
-          return (
-            <text
-              key={i}
-              x={x}
-              y={y}
-              fill={theme.palette.text.primary}
-              fontSize="32"
-              fontWeight="regular"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              transform={`rotate(${angle + 90}, ${x}, ${y})`}
-            >
-              {char}
-            </text>
-          );
-        })}
-      </SvgContainer>
-    </CircularContainer>
+      {showText && (
+        <LogoTextWrapper>
+          <LogoPrimaryText component="span">{firstWord}</LogoPrimaryText>
+          <LogoAccentText component="span">{secondWord}</LogoAccentText>
+        </LogoTextWrapper>
+      )}
+    </LogoWrapper>
   );
 };
